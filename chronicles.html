@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Liga Chronicles — History, Stadiums, Legends &amp; Derbies</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            liga: {
+              coral: '#ff4b44',
+              coralDark: '#e03e38',
+              amber: '#f59e0b',
+              navy: '#0f172a',
+              slateCard: '#1e293b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    /* Page fade-in transition */
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+      animation: pageFadeIn 0.35s ease-out forwards;
+    }
+    /* Card hover polish */
+    .hover-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-3px);
+    }
+    /* Active navigation indicator */
+    .nav-link.active {
+      color: #ff4b44;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #ff4b44;
+    }
+    .mobile-nav-link.active {
+      background-color: rgba(255, 75, 68, 0.14);
+      color: #ff4b44;
+    }
+    /* Image aspect zoom */
+    .img-zoom {
+      transition: transform 0.45s ease;
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-[#ff4b44]/20 selection:text-[#ff4b44] min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0f172a]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#ff4b44] text-white font-extrabold text-sm tracking-tight shadow-md shadow-[#ff4b44]/25">
+          LL
+        </span>
+        <div class="leading-tight">
+          <span class="block font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white group-hover:text-[#ff4b44] transition-colors">
+            La Liga Chronicles
+          </span>
+          <span class="block text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            Est. 1929
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation (4 Pages) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300" aria-label="Primary Navigation">
+        <a href="#home" data-route="home" class="nav-link hover:text-[#ff4b44] transition-colors">Home</a>
+        <a href="#stadiums" data-route="stadiums" class="nav-link hover:text-[#ff4b44] transition-colors">Stadiums</a>
+        <a href="#legends" data-route="legends" class="nav-link hover:text-[#ff4b44] transition-colors">Legends</a>
+        <a href="#derbies" data-route="derbies" class="nav-link hover:text-[#ff4b44] transition-colors">Derbies</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark or light mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] text-slate-700 dark:text-slate-200 hover:border-[#ff4b44] transition-colors"
+        >
+          <!-- Sun Icon (dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <!-- Moon Icon (light mode) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] text-slate-700 dark:text-slate-200"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-4 py-3 space-y-1 text-sm font-semibold">
+      <a href="#home" data-route="home" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e293b]">Home &mdash; Stories &amp; Stats</a>
+      <a href="#stadiums" data-route="stadiums" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e293b]">Stadiums &mdash; Cathedrals of Spain</a>
+      <a href="#legends" data-route="legends" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e293b]">Legends &mdash; Hall of Fame</a>
+      <a href="#derbies" data-route="derbies" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e293b]">Derbies &amp; Rivalries</a>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6">
+
+    <!-- ================================================================ -->
+    <!-- PAGE 1: HOME (#home) — Stories, History & Stats                  -->
+    <!-- ================================================================ -->
+    <div id="page-home" class="page-view active">
+
+      <!-- Hero Banner with High-Resolution Stadium Background -->
+      <section class="py-10 sm:py-14">
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white shadow-2xl">
+          <!-- Background image with CSS gradient fallback -->
+          <img
+            src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80"
+            alt="Packed football stadium at night under floodlights"
+            onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover opacity-35"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/80 to-[#0f172a]/40"></div>
+          <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#ff4b44]/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl"></div>
+
+          <div class="relative z-10 max-w-3xl p-7 sm:p-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#ff4b44]/20 text-[#ff8a85] border border-[#ff4b44]/35 mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#ff4b44]"></span>
+              Spanish Football Archive &bull; 1929 – 2026
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Nearly a Century of <span class="text-[#ff4b44]">Passion, Tactics</span> &amp; Glory
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+              From the inaugural ten-club season in 1929 to modern tactical brilliance, explore the defining stories, historic cathedrals, club legends, and fierce rivalries of La Liga.
+            </p>
+
+            <!-- Hero Highlight Cards -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-[#0f172a]/70 border border-white/15 backdrop-blur-sm">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">2025-26 Champions</p>
+                <p class="mt-1 text-lg font-bold text-white">FC Barcelona — 29th Title</p>
+                <p class="mt-0.5 text-xs text-slate-300">94 points under Hansi Flick &bull; 31W 1D 6L (+59 GD)</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#0f172a]/70 border border-white/15 backdrop-blur-sm">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-[#ff8a85]">All-Time Record Holder</p>
+                <p class="mt-1 text-lg font-bold text-white">Real Madrid — 36 Titles</p>
+                <p class="mt-0.5 text-xs text-slate-300">2025-26 Runners-up with 86 points</p>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#stories-section" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#ff4b44] hover:bg-[#e03e38] text-white transition-colors shadow-lg shadow-[#ff4b44]/25">
+                Read Featured Stories
+              </a>
+              <a href="#standings-section" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors">
+                2025-26 Final Table
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick-Navigation Portal Cards to Pages 2, 3 & 4 -->
+      <section class="pb-10 sm:pb-14">
+        <div class="flex items-end justify-between mb-5">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-amber-500">Explore More</span>
+            <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Dive Deeper Into La Liga
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Portal Card: Stadiums -->
+          <a href="#stadiums" class="group hover-card relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#1e293b] text-white h-60 flex flex-col justify-end p-5 shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=900&q=80"
+              alt="Aerial view of a Spanish football stadium"
+              onerror="this.style.display='none'"
+              class="img-zoom absolute inset-0 w-full h-full object-cover opacity-55"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/55 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ff4b44]/90 text-white mb-2">Page 2</span>
+              <h3 class="text-lg font-bold">Stadiums</h3>
+              <p class="mt-1 text-xs text-slate-200">Cathedrals of Spain — Camp Nou, Bernabéu, San Mamés &amp; more.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-400 group-hover:translate-x-1 transition-transform">
+                Explore Stadiums &rarr;
+              </span>
+            </div>
+          </a>
+
+          <!-- Portal Card: Legends -->
+          <a href="#legends" class="group hover-card relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#1e293b] text-white h-60 flex flex-col justify-end p-5 shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80"
+              alt="Football player celebrating under stadium lights"
+              onerror="this.style.display='none'"
+              class="img-zoom absolute inset-0 w-full h-full object-cover opacity-55"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/55 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/90 text-[#0f172a] mb-2">Page 3</span>
+              <h3 class="text-lg font-bold">Legends</h3>
+              <p class="mt-1 text-xs text-slate-200">Hall of Fame — Messi, Ronaldo, Di Stéfano, Zarra &amp; icons.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-400 group-hover:translate-x-1 transition-transform">
+                Visit Hall of Fame &rarr;
+              </span>
+            </div>
+          </a>
+
+          <!-- Portal Card: Derbies & Rivalries -->
+          <a href="#derbies" class="group hover-card relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#1e293b] text-white h-60 flex flex-col justify-end p-5 shadow-md">
+            <img
+              src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=900&q=80"
+              alt="Dramatic football derby night atmosphere"
+              onerror="this.style.display='none'"
+              class="img-zoom absolute inset-0 w-full h-full object-cover opacity-55"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/55 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ff4b44]/90 text-white mb-2">Page 4</span>
+              <h3 class="text-lg font-bold">Derbies &amp; Rivalries</h3>
+              <p class="mt-1 text-xs text-slate-200">El Clásico, Derbi Madrileño, Sevillano &amp; historic clashes.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-amber-400 group-hover:translate-x-1 transition-transform">
+                View Rivalries &rarr;
+              </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Editorial Blog Section -->
+      <section id="stories-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#ff4b44]">Editorial</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Featured Stories
+            </h2>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-200/80 dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700/80" role="tablist" aria-label="Filter stories">
+            <button type="button" data-filter="all" class="story-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#ff4b44] text-white transition-colors">All</button>
+            <button type="button" data-filter="Classics" class="story-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Classics</button>
+            <button type="button" data-filter="Tactical" class="story-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Tactical</button>
+            <button type="button" data-filter="History" class="story-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">History</button>
+          </div>
+        </div>
+
+        <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Interactive Historical Timeline (1929 to 2026) -->
+      <section id="history-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+        <div class="mb-7">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-500">Timeline</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Interactive History (1929 – 2026)
+          </h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Select a milestone year to explore the moments that shaped Spanish football.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto pb-4">
+          <div id="timeline-nav" class="flex items-center gap-3 min-w-max">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <div id="timeline-detail" class="mt-3 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- All-Time Top Scorers Table -->
+      <section id="scorers-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-[#ff4b44]">All-Time Stats</span>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              All-Time Top Scorers
+            </h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Live search by player name or club.
+            </p>
+          </div>
+
+          <div class="relative w-full sm:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input
+              id="scorer-search"
+              type="text"
+              placeholder="Search player or club..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ff4b44]/50 focus:border-[#ff4b44] transition-all"
+            />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] shadow-sm">
+          <table class="w-full text-left text-sm min-w-[680px]">
+            <thead class="border-b border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-900/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-3.5 px-4 font-semibold">#</th>
+                <th class="py-3.5 px-4 font-semibold">Player</th>
+                <th class="py-3.5 px-4 font-semibold">Club(s)</th>
+                <th class="py-3.5 px-4 font-semibold">Years</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Goals</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Apps</th>
+                <th class="py-3.5 px-4 font-semibold text-right">G/App</th>
+              </tr>
+            </thead>
+            <tbody id="scorers-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-700/60">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2025-26 Final Standings (Top 6) -->
+      <section id="standings-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+        <div class="mb-6">
+          <span class="text-xs font-semibold uppercase tracking-widest text-amber-500">Season Review</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            2025-26 Final Top 6 Standings
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            FC Barcelona secured their 29th league crown with 94 points.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] shadow-sm">
+          <table class="w-full text-left text-sm min-w-[640px]">
+            <thead class="border-b border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-900/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="py-3.5 px-4 font-semibold">Pos</th>
+                <th class="py-3.5 px-4 font-semibold">Club</th>
+                <th class="py-3.5 px-4 font-semibold text-center">GP</th>
+                <th class="py-3.5 px-4 font-semibold text-center">W</th>
+                <th class="py-3.5 px-4 font-semibold text-center">D</th>
+                <th class="py-3.5 px-4 font-semibold text-center">L</th>
+                <th class="py-3.5 px-4 font-semibold text-center">GF</th>
+                <th class="py-3.5 px-4 font-semibold text-center">GA</th>
+                <th class="py-3.5 px-4 font-semibold text-center">GD</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Pts</th>
+              </tr>
+            </thead>
+            <tbody id="standings-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-700/60">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> League Champion
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-sm bg-[#ff4b44]"></span> Champions League Zone (Top 4)
+          </span>
+        </div>
+      </section>
+
+      <!-- League Records Stat Cards -->
+      <section id="records-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800">
+        <div class="mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#ff4b44]">Milestones</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            League Records
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Most Titles</p>
+            <p class="mt-3 text-4xl font-extrabold text-[#ff4b44]">36</p>
+            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Real Madrid</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">All-time championship record</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Champions</p>
+            <p class="mt-3 text-4xl font-extrabold text-amber-500">29</p>
+            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">FC Barcelona</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">2025-26 winners (94 points)</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Founded</p>
+            <p class="mt-3 text-4xl font-extrabold text-slate-900 dark:text-white">1929</p>
+            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Inaugural Season</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">10 founding Spanish clubs</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Most Goals</p>
+            <p class="mt-3 text-4xl font-extrabold text-[#ff4b44]">474</p>
+            <p class="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Lionel Messi</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">520 appearances (2004–2021)</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 2: STADIUMS (#stadiums) — Cathedrals of Spain               -->
+    <!-- ================================================================ -->
+    <div id="page-stadiums" class="page-view">
+      <section class="py-10 sm:py-12">
+        <!-- Header Banner -->
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white p-7 sm:p-11 mb-8 shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=1500&q=80"
+            alt="Cathedrals of Spanish Football"
+            onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover opacity-30"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/75 to-[#0f172a]/40"></div>
+          <div class="relative z-10 max-w-2xl">
+            <a href="#home" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors mb-4">
+              &larr; Back to Home
+            </a>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Cathedrals of <span class="text-[#ff4b44]">Spain</span>
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              From towering modern arenas to historic neighborhoods where chants echo for miles, discover six iconic stadiums that define La Liga matchdays.
+            </p>
+          </div>
+        </div>
+
+        <!-- Region Filters & Sort Dropdown -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+          <div id="stadium-region-filters" class="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-200/80 dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700/80">
+            <button type="button" data-region="all" class="stadium-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff4b44] text-white transition-colors">All</button>
+            <button type="button" data-region="Catalonia" class="stadium-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Catalonia</button>
+            <button type="button" data-region="Madrid" class="stadium-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Madrid</button>
+            <button type="button" data-region="Basque Country" class="stadium-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Basque Country</button>
+            <button type="button" data-region="Andalusia" class="stadium-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Andalusia</button>
+            <button type="button" data-region="Valencia" class="stadium-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Valencia</button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="stadium-sort" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Sort by:</label>
+            <select
+              id="stadium-sort"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#ff4b44]/50"
+            >
+              <option value="capacity-desc">Capacity: High to Low</option>
+              <option value="year-asc">Year Opened: Oldest First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Stadiums Grid -->
+        <div id="stadiums-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: LEGENDS (#legends) — Hall of Fame                        -->
+    <!-- ================================================================ -->
+    <div id="page-legends" class="page-view">
+      <section class="py-10 sm:py-12">
+        <!-- Header Banner -->
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white p-7 sm:p-11 mb-8 shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1500&q=80"
+            alt="La Liga Legends Hall of Fame"
+            onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover opacity-30"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/75 to-[#0f172a]/40"></div>
+          <div class="relative z-10 max-w-2xl">
+            <a href="#home" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors mb-4">
+              &larr; Back to Home
+            </a>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Hall of <span class="text-amber-400">Fame</span>
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Celebrating the goalscorers, midfield maestros, and iconic captains who defined generations in Spain's top flight. Click any card to read their full biography.
+            </p>
+          </div>
+        </div>
+
+        <!-- Era Filter Buttons -->
+        <div class="mb-8">
+          <div id="legend-era-filters" class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-200/80 dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700/80">
+            <button type="button" data-era="all" class="legend-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#ff4b44] text-white transition-colors">All Eras</button>
+            <button type="button" data-era="Golden Era" class="legend-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Golden Era</button>
+            <button type="button" data-era="Galácticos & Icons" class="legend-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Galácticos &amp; Icons</button>
+            <button type="button" data-era="Modern Era" class="legend-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Modern Era</button>
+          </div>
+        </div>
+
+        <!-- Legends Grid -->
+        <div id="legends-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 4: DERBIES & RIVALRIES (#derbies) — Iconic Clashes          -->
+    <!-- ================================================================ -->
+    <div id="page-derbies" class="page-view">
+      <section class="py-10 sm:py-12">
+        <!-- Header Banner -->
+        <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white p-7 sm:p-11 mb-8 shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1500&q=80"
+            alt="Electric night derby match"
+            onerror="this.style.display='none'"
+            class="absolute inset-0 w-full h-full object-cover opacity-30"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/75 to-[#0f172a]/40"></div>
+          <div class="relative z-10 max-w-2xl">
+            <a href="#home" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors mb-4">
+              &larr; Back to Home
+            </a>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Derbies &amp; <span class="text-[#ff4b44]">Rivalries</span>
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+              Five fixtures that split cities, electrify Spain, and captivate millions around the globe—complete with head-to-head comparison bars and historic scorelines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rivalries List -->
+        <div id="derbies-list" class="space-y-6">
+          <!-- Populated by JavaScript -->
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Clean Footer linking to all 4 pages -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-[#ff4b44] text-white font-bold text-[10px]">LL</span>
+        <span>&copy; <span id="year"></span> La Liga Chronicles. All rights reserved.</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center justify-center gap-5 font-medium" aria-label="Footer Navigation">
+        <a href="#home" class="hover:text-[#ff4b44] transition-colors">Home</a>
+        <a href="#stadiums" class="hover:text-[#ff4b44] transition-colors">Stadiums</a>
+        <a href="#legends" class="hover:text-[#ff4b44] transition-colors">Legends</a>
+        <a href="#derbies" class="hover:text-[#ff4b44] transition-colors">Derbies</a>
+      </nav>
+
+      <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#ff4b44] transition-colors font-medium">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+        </svg>
+        GitHub Repository
+      </a>
+    </div>
+  </footer>
+
+  <!-- Shared Reading / Biography Modal -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] shadow-2xl">
+      <button
+        id="modal-close"
+        type="button"
+        aria-label="Close modal"
+        class="sticky float-right top-3 right-3 z-20 p-2 rounded-lg text-white bg-slate-900/70 hover:bg-[#ff4b44] transition-colors m-3"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div id="modal-hero-wrap" class="relative h-48 sm:h-56 w-full bg-gradient-to-br from-slate-800 to-[#0f172a] overflow-hidden">
+        <img id="modal-img" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-90" />
+        <div class="absolute inset-0 bg-gradient-to-t from-white dark:from-[#1e293b] via-transparent to-transparent"></div>
+      </div>
+
+      <div class="p-6 sm:p-8 -mt-6 relative z-10">
+        <div id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-3"></div>
+        <h3 id="modal-title" class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white"></h3>
+        <p id="modal-meta" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400"></p>
+        <div id="modal-stats" class="hidden mt-4 grid grid-cols-3 gap-3"></div>
+        <div id="modal-body" class="mt-5 space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Logic -->
+  <script>
+    // ------------------------------------------------------------------
+    // PAGE 1 DATA: Editorial Stories, Timeline, Top Scorers, Standings
+    // ------------------------------------------------------------------
+    const articles = [
+      {
+        id: '1929-inaugural',
+        title: 'The 1929 Inaugural Season: How La Liga Was Born',
+        category: 'History',
+        readTime: '5 min read',
+        date: 'Archive Feature',
+        image: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'Ten clubs, eighteen matchdays, and FC Barcelona lifting the very first Primera División trophy with 25 points.',
+        badgeClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+        content: [
+          'In February 1929, Spanish football entered a new era with the kick-off of the Primera División. Ten clubs—six Copa del Rey winners, three runners-up, and Racing Santander via a knockout qualifier—formed the inaugural championship.',
+          'Under the classic two-points-for-a-win system, the title race went down to the final weeks between FC Barcelona and Real Madrid. Barcelona surged late to finish atop the table with 25 points, two ahead of Real Madrid.',
+          'Over nearly a century later, only three founding clubs—FC Barcelona, Real Madrid, and Athletic Club—have never been relegated from Spain’s top flight.'
+        ]
+      },
+      {
+        id: 'el-clasico-golden',
+        title: "El Clásico's Golden Era: Di Stéfano, Cruyff, Messi & Ronaldo",
+        category: 'Classics',
+        readTime: '6 min read',
+        date: 'Classic Rivalry',
+        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'How four generational icons turned Spain’s fiercest fixture into the most watched club rivalry on the planet.',
+        badgeClass: 'bg-[#ff4b44]/15 text-[#ff4b44]',
+        content: [
+          'Few sporting fixtures carry the cultural and tactical weight of El Clásico. In the 1950s, Alfredo Di Stéfano transformed Real Madrid into a European powerhouse, redefining the complete forward.',
+          'Two decades later, Johan Cruyff arrived at Camp Nou and changed the aesthetic of Spanish football—first as a dazzling playmaker, then as architect of the Dream Team.',
+          'Between 2009 and 2018, Lionel Messi (474 La Liga goals) and Cristiano Ronaldo (311 in 292 appearances) elevated the rivalry to statistical heights that may never be repeated.'
+        ]
+      },
+      {
+        id: 'flick-2025-26',
+        title: "Hansi Flick's Back-to-Back Glory: Barcelona's 2025-26 Title Run",
+        category: 'Tactical',
+        readTime: '5 min read',
+        date: '2025-26 Review',
+        image: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'High pressing, vertical transitions, and relentless consistency carried FC Barcelona to 94 points and a 29th league crown.',
+        badgeClass: 'bg-sky-500/15 text-sky-600 dark:text-sky-400',
+        content: [
+          'FC Barcelona closed the 2025-26 La Liga campaign with 94 points from 38 matches—31 wins, 1 draw, and 6 defeats—to capture their 29th league title under Hansi Flick.',
+          'Scoring 95 goals while conceding just 36 (+59 GD), Flick’s side combined disciplined high offside traps with swift vertical transitions immediately after winning possession.',
+          'Finishing eight points clear of Real Madrid (86 points), Barcelona blended La Masia academy graduates with experienced match-winners.'
+        ]
+      },
+      {
+        id: 'basques-unbeatables',
+        title: "The Basques & The Unbeatables: Athletic Club's Legacy",
+        category: 'History',
+        readTime: '4 min read',
+        date: 'Club Heritage',
+        image: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=900&q=80',
+        excerpt: 'Guided by their unique cantera philosophy, Athletic Club stands alongside Barcelona and Real Madrid as ever-presents since 1929.',
+        badgeClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
+        content: [
+          'In an era of global transfer markets, Athletic Club remains one of football’s most remarkable institutions—fielding only players born or developed in the Basque Country.',
+          'San Mamés has produced legends like Telmo Zarra, whose 251 La Liga goals stood as the league record for nearly six decades.',
+          'With eight titles and an unbreakable bond with their supporters, Athletic Club proves heritage can still thrive at the pinnacle of Spanish football.'
+        ]
+      }
+    ];
+
+    const milestones = [
+      {
+        year: '1929',
+        title: 'The Birth of La Liga',
+        summary: 'Ten founding clubs compete in the inaugural Primera División. FC Barcelona finishes first with 25 points ahead of Real Madrid (23).',
+        image: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        year: '1953',
+        title: 'The Di Stéfano Era Begins',
+        summary: 'Alfredo Di Stéfano joins Real Madrid, sparking a golden age of domestic dominance and five consecutive European Cups.',
+        image: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        year: '1973',
+        title: 'Johan Cruyff Arrives at Camp Nou',
+        summary: 'The Dutch maestro inspires Barcelona to a historic 5-0 victory at the Bernabéu and lays the foundation for Total Football in Spain.',
+        image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        year: '1997',
+        title: '20-Team Modern Format',
+        summary: 'Following a brief expansion to 22 clubs, La Liga settles on its iconic 20-team, 38-matchday schedule still used today.',
+        image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        year: '2009–18',
+        title: 'Messi vs. Ronaldo Peak',
+        summary: 'Two all-time greats trade Pichichi awards and Ballon d’Ors, shattering goalscoring records across El Clásico and Europe.',
+        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        year: '2023–24',
+        title: 'Real Madrid’s 36th Title',
+        summary: 'Los Blancos lift their record-extending 36th La Liga trophy, setting the all-time benchmark in Spanish football.',
+        image: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        year: '2025–26',
+        title: 'Barcelona’s 29th Crown',
+        summary: 'Under Hansi Flick, FC Barcelona claims the 2025-26 title with 94 points (31W, 1D, 6L, +59 GD), ahead of Real Madrid (86 pts).',
+        image: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const topScorers = [
+      { rank: 1, name: 'Lionel Messi', goals: 474, apps: 520, clubs: 'Barcelona', years: '2004–2021' },
+      { rank: 2, name: 'Cristiano Ronaldo', goals: 311, apps: 292, clubs: 'Real Madrid', years: '2009–2018' },
+      { rank: 3, name: 'Telmo Zarra', goals: 251, apps: 277, clubs: 'Athletic Bilbao', years: '1940–1955' },
+      { rank: 4, name: 'Karim Benzema', goals: 238, apps: 439, clubs: 'Real Madrid', years: '2009–2023' },
+      { rank: 5, name: 'Hugo Sánchez', goals: 234, apps: 347, clubs: 'Atlético Madrid / Real Madrid / Rayo Vallecano', years: '1981–1994' },
+      { rank: 6, name: 'Raúl', goals: 228, apps: 550, clubs: 'Real Madrid', years: '1994–2010' },
+      { rank: 7, name: 'Alfredo Di Stéfano', goals: 227, apps: 329, clubs: 'Real Madrid / Espanyol', years: '1953–1966' },
+      { rank: 8, name: 'Antoine Griezmann', goals: 205, apps: 564, clubs: 'Real Sociedad / Atlético Madrid / Barcelona', years: '2010–2026' },
+      { rank: 9, name: 'Iago Aspas', goals: 171, apps: 432, clubs: 'Celta Vigo / Sevilla', years: '2012–2026' }
+    ];
+
+    const standings = [
+      { pos: 1, club: 'FC Barcelona', gp: 38, w: 31, d: 1, l: 6, gf: 95, ga: 36, gd: '+59', pts: 94 },
+      { pos: 2, club: 'Real Madrid', gp: 38, w: 27, d: 5, l: 6, gf: 77, ga: 35, gd: '+42', pts: 86 },
+      { pos: 3, club: 'Villarreal CF', gp: 38, w: 22, d: 6, l: 10, gf: 72, ga: 46, gd: '+26', pts: 72 },
+      { pos: 4, club: 'Atlético Madrid', gp: 38, w: 21, d: 6, l: 11, gf: 62, ga: 44, gd: '+18', pts: 69 },
+      { pos: 5, club: 'Real Betis Balompié', gp: 38, w: 15, d: 15, l: 8, gf: 59, ga: 48, gd: '+11', pts: 60 },
+      { pos: 6, club: 'RC Celta de Vigo', gp: 38, w: 14, d: 12, l: 12, gf: 53, ga: 48, gd: '+5', pts: 54 }
+    ];
+
+    // ------------------------------------------------------------------
+    // PAGE 2 DATA: Stadiums (Cathedrals of Spain)
+    // ------------------------------------------------------------------
+    const stadiums = [
+      {
+        name: 'Spotify Camp Nou',
+        club: 'FC Barcelona',
+        city: 'Barcelona',
+        region: 'Catalonia',
+        capacity: 105000,
+        yearOpened: 1957,
+        image: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=900&q=80',
+        fact: 'Following its landmark Espai Barça redevelopment, it stands as Europe’s largest football stadium and has hosted World Cup and Olympic finals.'
+      },
+      {
+        name: 'Santiago Bernabéu',
+        club: 'Real Madrid',
+        city: 'Madrid',
+        region: 'Madrid',
+        capacity: 85000,
+        yearOpened: 1947,
+        image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80',
+        fact: 'Features a futuristic retractable roof and subterranean pitch system, making it a year-round venue in the heart of Paseo de la Castellana.'
+      },
+      {
+        name: 'Cívitas Metropolitano',
+        club: 'Atlético Madrid',
+        city: 'Madrid',
+        region: 'Madrid',
+        capacity: 70460,
+        yearOpened: 2017,
+        image: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=900&q=80',
+        fact: 'Known for its glowing LED canopy and thunderous acoustics, it hosted the 2019 UEFA Champions League Final.'
+      },
+      {
+        name: 'San Mamés',
+        club: 'Athletic Club',
+        city: 'Bilbao',
+        region: 'Basque Country',
+        capacity: 53289,
+        yearOpened: 2013,
+        image: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=900&q=80',
+        fact: 'Nicknamed "La Catedral" after the historic 1913 ground on the same site, it won the World Architecture Festival sports building award.'
+      },
+      {
+        name: 'Mestalla',
+        club: 'Valencia CF',
+        city: 'Valencia',
+        region: 'Valencia',
+        capacity: 49430,
+        yearOpened: 1923,
+        image: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80',
+        fact: 'The oldest stadium currently in La Liga, famous for its vertiginous, ultra-steep upper tier that creates an intimidating wall of sound.'
+      },
+      {
+        name: 'Ramón Sánchez Pizjuán',
+        club: 'Sevilla FC',
+        city: 'Seville',
+        region: 'Andalusia',
+        capacity: 43883,
+        yearOpened: 1958,
+        image: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=900&q=80',
+        fact: 'Home to the iconic mosaic facade honoring Sevilla’s history and a ground where Spain’s national team went undefeated for decades.'
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // PAGE 3 DATA: Legends (Hall of Fame)
+    // ------------------------------------------------------------------
+    const legends = [
+      {
+        name: 'Lionel Messi',
+        initials: 'LM',
+        club: 'FC Barcelona',
+        era: 'Modern Era',
+        years: '2004–2021',
+        goals: '474',
+        apps: '520',
+        titles: '10',
+        image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'Widely regarded as the greatest player in La Liga history, Lionel Messi shattered nearly every individual scoring and assist record during 17 unforgettable seasons with FC Barcelona.',
+          'He won a record eight Pichichi trophies, ten La Liga titles, and delivered countless decisive moments in El Clásico before departing in 2021 with 474 league goals.'
+        ]
+      },
+      {
+        name: 'Cristiano Ronaldo',
+        initials: 'CR',
+        club: 'Real Madrid',
+        era: 'Modern Era',
+        years: '2009–2018',
+        goals: '311',
+        apps: '292',
+        titles: '2',
+        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'Cristiano Ronaldo arrived at Real Madrid in 2009 and produced the most prolific scoring rate in Spanish football history—averaging 1.07 goals per La Liga match.',
+          'Winner of three Pichichi trophies and a central force in Los Blancos’ historic 100-point 2011–12 title campaign, he redefined athleticism and big-game mentality.'
+        ]
+      },
+      {
+        name: 'Telmo Zarra',
+        initials: 'TZ',
+        club: 'Athletic Club',
+        era: 'Golden Era',
+        years: '1940–1955',
+        goals: '251',
+        apps: '277',
+        titles: '1',
+        image: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'Telmo Zarra was the gold standard of Spanish center-forwards. His 251 La Liga goals for Athletic Club stood as the all-time record for nearly 60 years until Messi surpassed it in 2014.',
+          'Renowned for his aerial power and sportsmanship, Zarra claimed six Pichichi awards—a benchmark honored today by the Zarra Trophy for top Spanish scorer.'
+        ]
+      },
+      {
+        name: 'Alfredo Di Stéfano',
+        initials: 'AD',
+        club: 'Real Madrid',
+        era: 'Golden Era',
+        years: '1953–1966',
+        goals: '227',
+        apps: '329',
+        titles: '8',
+        image: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'Nicknamed "La Saeta Rubia" (The Blond Arrow), Alfredo Di Stéfano transformed Real Madrid into global royalty. He defended, orchestrated, and scored from anywhere on the pitch.',
+          'Winning eight La Liga titles and five Pichichi trophies, Di Stéfano remains the foundational pillar of Madridismo.'
+        ]
+      },
+      {
+        name: 'Raúl González',
+        initials: 'RG',
+        club: 'Real Madrid',
+        era: 'Galácticos & Icons',
+        years: '1994–2010',
+        goals: '228',
+        apps: '550',
+        titles: '6',
+        image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'The eternal captain of Real Madrid, Raúl made his senior debut at 17 and spent 16 seasons embodying relentless work rate, intelligence, and clinical chipped finishes.',
+          'He lifted six La Liga titles and held the club’s all-time scoring record until Cristiano Ronaldo surpassed him.'
+        ]
+      },
+      {
+        name: 'Xavi Hernández',
+        initials: 'XH',
+        club: 'FC Barcelona',
+        era: 'Modern Era',
+        years: '1998–2015',
+        goals: '58',
+        apps: '505',
+        titles: '8',
+        image: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'The metronome of Barcelona’s golden generation, Xavi dictated tempo with effortless 360-degree vision and surgical passing.',
+          'Over 505 league appearances, he won eight La Liga crowns and later returned as head coach to lift the 2022–23 title.'
+        ]
+      },
+      {
+        name: 'Andrés Iniesta',
+        initials: 'AI',
+        club: 'FC Barcelona',
+        era: 'Modern Era',
+        years: '2002–2018',
+        goals: '35',
+        apps: '442',
+        titles: '9',
+        image: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'Known as "El Ilusionista," Andrés Iniesta glided past defenders with balance and grace unmatched in modern midfield play.',
+          'A nine-time La Liga champion, he earned standing ovations even at rival stadiums across Spain for his humility and genius.'
+        ]
+      },
+      {
+        name: 'Iker Casillas',
+        initials: 'IC',
+        club: 'Real Madrid',
+        era: 'Galácticos & Icons',
+        years: '1999–2015',
+        goals: '0',
+        apps: '510',
+        titles: '5',
+        image: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=700&q=80',
+        bio: [
+          'Dubbed "San Iker" for miraculous reflex saves in decisive moments, Casillas guarded Real Madrid’s net for 16 seasons and captained both club and country to historic triumphs.',
+          'He made 510 La Liga appearances, lifting five league titles and redefining Spanish goalkeeping.'
+        ]
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // PAGE 4 DATA: Derbies & Rivalries
+    // ------------------------------------------------------------------
+    const derbies = [
+      {
+        name: 'El Clásico',
+        subtitle: 'Real Madrid vs FC Barcelona',
+        city: 'Madrid & Barcelona',
+        teamA: 'Real Madrid',
+        teamB: 'FC Barcelona',
+        winsA: 105,
+        draws: 52,
+        winsB: 101,
+        biggestWin: 'Real Madrid 11–1 FC Barcelona (1943 Copa) • Real Madrid 8–2 (1935 Liga)',
+        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80',
+        description: 'The most watched club match in world football. Blending political history, contrasting philosophies, and generations of Ballon d’Or winners, every meeting shapes the La Liga title race.'
+      },
+      {
+        name: 'Derbi Madrileño',
+        subtitle: 'Real Madrid vs Atlético Madrid',
+        city: 'Madrid',
+        teamA: 'Real Madrid',
+        teamB: 'Atlético Madrid',
+        winsA: 117,
+        draws: 63,
+        winsB: 59,
+        biggestWin: 'Real Madrid 5–0 Atlético (1958, 1983) • Atlético 5–0 Real Madrid (1947)',
+        image: 'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1000&q=80',
+        description: 'A fierce battle for the soul of Spain’s capital—pitting Los Blancos’ aristocratic legacy against Atlético’s gritty, passionate working-class identity.'
+      },
+      {
+        name: 'Derbi Sevillano',
+        subtitle: 'Sevilla FC vs Real Betis',
+        city: 'Seville',
+        teamA: 'Sevilla FC',
+        teamB: 'Real Betis',
+        winsA: 65,
+        draws: 36,
+        winsB: 41,
+        biggestWin: 'Sevilla 5–0 Betis (1943) • Betis 4–0 Sevilla (1980)',
+        image: 'https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=1000&q=80',
+        description: 'Widely celebrated as Spain’s most passionate city derby, dividing families and neighborhoods across Seville in an explosion of color, noise, and drama.'
+      },
+      {
+        name: 'Basque Derby',
+        subtitle: 'Athletic Club vs Real Sociedad',
+        city: 'Bilbao & San Sebastián',
+        teamA: 'Athletic Club',
+        teamB: 'Real Sociedad',
+        winsA: 71,
+        draws: 43,
+        winsB: 55,
+        biggestWin: 'Athletic 7–1 Real Sociedad (1959) • Real Sociedad 5–0 Athletic (1976)',
+        image: 'https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=1000&q=80',
+        description: 'Famous for fierce intensity on the pitch and warm camaraderie in the stands, celebrating two historic clubs united by Basque pride.'
+      },
+      {
+        name: 'Catalan Derby',
+        subtitle: 'FC Barcelona vs RCD Espanyol',
+        city: 'Barcelona',
+        teamA: 'FC Barcelona',
+        teamB: 'RCD Espanyol',
+        winsA: 126,
+        draws: 46,
+        winsB: 44,
+        biggestWin: 'FC Barcelona 5–0 Espanyol (multiple) • Espanyol 6–0 Barcelona (1951)',
+        image: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=1000&q=80',
+        description: 'One of the oldest continuous rivalries in Spanish football, where Espanyol routinely rises to challenge their city neighbors in electric nights.'
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // CLIENT-SIDE HASH ROUTER (#home, #stadiums, #legends, #derbies)
+    // ------------------------------------------------------------------
+    const validRoutes = ['home', 'stadiums', 'legends', 'derbies'];
+
+    function navigateTo(route) {
+      const target = validRoutes.includes(route) ? route : 'home';
+
+      // Show only active page view
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      const activeView = document.getElementById(`page-${target}`);
+      if (activeView) activeView.classList.add('active');
+
+      // Highlight active desktop & mobile nav links
+      document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+        if (link.getAttribute('data-route') === target) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Scroll smoothly to top on page change
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHashChange() {
+      const rawHash = window.location.hash.replace('#', '').trim();
+      // Keep internal section anchor clicks working on home page
+      if (rawHash.endsWith('-section')) {
+        if (!document.getElementById('page-home').classList.contains('active')) {
+          navigateTo('home');
+        }
+        return;
+      }
+      navigateTo(rawHash || 'home');
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+
+    // ------------------------------------------------------------------
+    // PAGE 1 RENDERING & INTERACTIONS
+    // ------------------------------------------------------------------
+    const articlesGrid = document.getElementById('articles-grid');
+    function renderArticles(filter = 'all') {
+      const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
+      articlesGrid.innerHTML = filtered.map(article => `
+        <article
+          data-id="${article.id}"
+          class="group article-card hover-card cursor-pointer overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] hover:border-[#ff4b44]/60 shadow-sm flex flex-col"
+        >
+          <div class="relative h-44 w-full bg-gradient-to-br from-slate-800 to-[#0f172a] overflow-hidden">
+            <img src="${article.image}" alt="${article.title}" onerror="this.style.display='none'" class="img-zoom w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/70 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-xs font-semibold backdrop-blur-sm ${article.badgeClass}">
+              ${article.category}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs text-slate-400 mb-1.5">${article.date} &bull; ${article.readTime}</p>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-[#ff4b44] transition-colors">
+                ${article.title}
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${article.excerpt}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-xs font-semibold text-[#ff4b44]">
+              <span>Read Full Story</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      articlesGrid.querySelectorAll('.article-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = articles.find(a => a.id === card.getAttribute('data-id'));
+          if (item) openArticleModal(item);
+        });
+      });
+    }
+
+    document.querySelectorAll('.story-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.story-filter-btn').forEach(b => {
+          b.classList.remove('bg-[#ff4b44]', 'text-white');
+          b.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-[#ff4b44]', 'text-white');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        renderArticles(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Interactive Timeline
+    const timelineNav = document.getElementById('timeline-nav');
+    const timelineDetail = document.getElementById('timeline-detail');
+    let activeMilestoneIdx = 0;
+
+    function renderTimeline() {
+      timelineNav.innerHTML = milestones.map((m, idx) => {
+        const isActive = idx === activeMilestoneIdx;
+        return `
+          <button
+            type="button"
+            data-idx="${idx}"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all ${
+              isActive
+                ? 'bg-[#ff4b44] border-[#ff4b44] text-white shadow-md shadow-[#ff4b44]/20'
+                : 'bg-white dark:bg-[#1e293b] border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#ff4b44]'
+            }"
+          >
+            <span class="w-2 h-2 rounded-full ${isActive ? 'bg-white' : 'bg-amber-500'}"></span>
+            ${m.year}
+          </button>
+        `;
+      }).join('');
+
+      const active = milestones[activeMilestoneIdx];
+      timelineDetail.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-5 relative h-48 md:h-auto bg-gradient-to-br from-slate-800 to-[#0f172a] overflow-hidden">
+            <img src="${active.image}" alt="${active.title}" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+          </div>
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <span class="inline-flex items-center w-fit px-3 py-1 rounded-lg bg-[#ff4b44]/15 text-[#ff4b44] font-extrabold text-sm mb-3">
+              ${active.year}
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${active.title}</h3>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${active.summary}</p>
+          </div>
+        </div>
+      `;
+
+      timelineNav.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMilestoneIdx = Number(btn.getAttribute('data-idx'));
+          renderTimeline();
+        });
+      });
+    }
+
+    // All-Time Top Scorers Table
+    const scorersTbody = document.getElementById('scorers-tbody');
+    function renderScorers(query = '') {
+      const q = query.trim().toLowerCase();
+      const rows = topScorers.filter(p =>
+        p.name.toLowerCase().includes(q) || p.clubs.toLowerCase().includes(q)
+      );
+      if (rows.length === 0) {
+        scorersTbody.innerHTML = `<tr><td colspan="7" class="py-8 px-4 text-center text-sm text-slate-500 dark:text-slate-400">No players match "${query}".</td></tr>`;
+        return;
+      }
+      scorersTbody.innerHTML = rows.map(p => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <td class="py-3.5 px-4 font-semibold ${p.rank === 1 ? 'text-amber-500' : 'text-slate-500 dark:text-slate-400'}">${p.rank}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-900 dark:text-white">${p.name}</td>
+          <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">${p.clubs}</td>
+          <td class="py-3.5 px-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">${p.years}</td>
+          <td class="py-3.5 px-4 text-right font-bold text-[#ff4b44]">${p.goals}</td>
+          <td class="py-3.5 px-4 text-right text-slate-600 dark:text-slate-300">${p.apps}</td>
+          <td class="py-3.5 px-4 text-right text-slate-500 dark:text-slate-400">${(p.goals / p.apps).toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('scorer-search').addEventListener('input', e => renderScorers(e.target.value));
+
+    // Standings Table
+    document.getElementById('standings-tbody').innerHTML = standings.map(team => {
+      const accent = team.pos === 1
+        ? 'border-l-4 border-l-amber-500'
+        : team.pos <= 4
+          ? 'border-l-4 border-l-[#ff4b44]'
+          : 'border-l-4 border-l-transparent';
+      return `
+        <tr class="${accent} hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+          <td class="py-3.5 px-4 font-bold ${team.pos === 1 ? 'text-amber-500' : 'text-slate-500 dark:text-slate-400'}">${team.pos}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-900 dark:text-white">
+            ${team.club}
+            ${team.pos === 1 ? '<span class="ml-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/15 text-amber-500">Champion</span>' : ''}
+          </td>
+          <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-300">${team.gp}</td>
+          <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-300">${team.w}</td>
+          <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-300">${team.d}</td>
+          <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-300">${team.l}</td>
+          <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-300">${team.gf}</td>
+          <td class="py-3.5 px-4 text-center text-slate-600 dark:text-slate-300">${team.ga}</td>
+          <td class="py-3.5 px-4 text-center font-medium text-emerald-600 dark:text-emerald-400">${team.gd}</td>
+          <td class="py-3.5 px-4 text-right font-extrabold text-slate-900 dark:text-white">${team.pts}</td>
+        </tr>
+      `;
+    }).join('');
+
+    // ------------------------------------------------------------------
+    // PAGE 2 RENDERING: Stadiums
+    // ------------------------------------------------------------------
+    let activeStadiumRegion = 'all';
+    let activeStadiumSort = 'capacity-desc';
+
+    function renderStadiums() {
+      let list = activeStadiumRegion === 'all'
+        ? [...stadiums]
+        : stadiums.filter(s => s.region === activeStadiumRegion);
+
+      if (activeStadiumSort === 'capacity-desc') {
+        list.sort((a, b) => b.capacity - a.capacity);
+      } else {
+        list.sort((a, b) => a.yearOpened - b.yearOpened);
+      }
+
+      document.getElementById('stadiums-grid').innerHTML = list.map(s => `
+        <article class="group hover-card overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm flex flex-col">
+          <div class="relative h-48 bg-gradient-to-br from-slate-800 to-[#0f172a] overflow-hidden">
+            <img src="${s.image}" alt="${s.name}" onerror="this.style.display='none'" class="img-zoom w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0f172a]/75 text-amber-400 backdrop-blur-sm border border-white/10">
+              ${s.region}
+            </span>
+            <span class="absolute bottom-3 left-3 text-xs font-semibold text-white/90">${s.city}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">${s.name}</h3>
+              <p class="text-xs font-semibold text-[#ff4b44] mt-0.5">${s.club}</p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${s.fact}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <p class="text-slate-400 uppercase tracking-wider text-[10px]">Capacity</p>
+                <p class="font-bold text-slate-900 dark:text-white text-sm">${s.capacity.toLocaleString()}</p>
+              </div>
+              <div>
+                <p class="text-slate-400 uppercase tracking-wider text-[10px]">Opened</p>
+                <p class="font-bold text-slate-900 dark:text-white text-sm">${s.yearOpened}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.stadium-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stadium-filter-btn').forEach(b => {
+          b.classList.remove('bg-[#ff4b44]', 'text-white');
+          b.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-[#ff4b44]', 'text-white');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        activeStadiumRegion = btn.getAttribute('data-region');
+        renderStadiums();
+      });
+    });
+
+    document.getElementById('stadium-sort').addEventListener('change', e => {
+      activeStadiumSort = e.target.value;
+      renderStadiums();
+    });
+
+    // ------------------------------------------------------------------
+    // PAGE 3 RENDERING: Legends Hall of Fame
+    // ------------------------------------------------------------------
+    function renderLegends(era = 'all') {
+      const list = era === 'all' ? legends : legends.filter(l => l.era === era);
+      document.getElementById('legends-grid').innerHTML = list.map(l => `
+        <article
+          data-name="${l.name}"
+          class="legend-card group hover-card cursor-pointer overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] hover:border-amber-400/70 shadow-sm flex flex-col"
+        >
+          <div class="relative h-52 bg-gradient-to-br from-[#ff4b44]/30 via-slate-800 to-[#0f172a] overflow-hidden flex items-center justify-center">
+            <!-- Styled monogram fallback behind image -->
+            <span class="text-5xl font-black tracking-tighter text-white/25 select-none">${l.initials}</span>
+            <img src="${l.image}" alt="${l.name}" onerror="this.style.display='none'" class="img-zoom absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/90 text-[#0f172a]">
+              ${l.era}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors">${l.name}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${l.club} &bull; ${l.years}</p>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/70">
+                <p class="text-xs font-extrabold text-[#ff4b44]">${l.goals}</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Goals</p>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/70">
+                <p class="text-xs font-extrabold text-slate-900 dark:text-white">${l.apps}</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Apps</p>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900/70">
+                <p class="text-xs font-extrabold text-amber-500">${l.titles}</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Titles</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.legend-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = legends.find(l => l.name === card.getAttribute('data-name'));
+          if (item) openLegendModal(item);
+        });
+      });
+    }
+
+    document.querySelectorAll('.legend-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.legend-filter-btn').forEach(b => {
+          b.classList.remove('bg-[#ff4b44]', 'text-white');
+          b.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-[#ff4b44]', 'text-white');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        renderLegends(btn.getAttribute('data-era'));
+      });
+    });
+
+    // ------------------------------------------------------------------
+    // PAGE 4 RENDERING: Derbies & Rivalries
+    // ------------------------------------------------------------------
+    document.getElementById('derbies-list').innerHTML = derbies.map(d => {
+      const total = d.winsA + d.draws + d.winsB;
+      const pctA = ((d.winsA / total) * 100).toFixed(1);
+      const pctD = ((d.draws / total) * 100).toFixed(1);
+      const pctB = ((d.winsB / total) * 100).toFixed(1);
+      return `
+        <article class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 relative h-56 lg:h-auto bg-gradient-to-br from-slate-800 to-[#0f172a] overflow-hidden">
+            <img src="${d.image}" alt="${d.name}" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#ff4b44]">${d.city}</span>
+              <h2 class="mt-2 text-2xl font-extrabold">${d.name}</h2>
+              <p class="text-xs text-slate-200 font-medium">${d.subtitle}</p>
+            </div>
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${d.description}</p>
+
+              <!-- Head-to-Head Comparison Bar -->
+              <div class="mt-6">
+                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                  <span class="text-[#ff4b44]">${d.teamA} (${d.winsA})</span>
+                  <span class="text-slate-400">Draws (${d.draws})</span>
+                  <span class="text-amber-500">${d.teamB} (${d.winsB})</span>
+                </div>
+                <div class="h-3 w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800">
+                  <div style="width: ${pctA}%" class="bg-[#ff4b44] h-full" title="${d.teamA}: ${pctA}%"></div>
+                  <div style="width: ${pctD}%" class="bg-slate-400 dark:bg-slate-500 h-full" title="Draws: ${pctD}%"></div>
+                  <div style="width: ${pctB}%" class="bg-amber-500 h-full" title="${d.teamB}: ${pctB}%"></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                  <span>${pctA}% wins</span>
+                  <span>${total} official clashes</span>
+                  <span>${pctB}% wins</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/60">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Biggest Historic Scoreline</p>
+              <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">${d.biggestWin}</p>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // ------------------------------------------------------------------
+    // SHARED MODAL (Articles & Legends)
+    // ------------------------------------------------------------------
+    const modal = document.getElementById('info-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalStats = document.getElementById('modal-stats');
+    const modalBody = document.getElementById('modal-body');
+
+    function showModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openArticleModal(article) {
+      modalImg.style.display = 'block';
+      modalImg.src = article.image;
+      modalImg.alt = article.title;
+      modalBadge.className = `inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-3 ${article.badgeClass}`;
+      modalBadge.textContent = article.category;
+      modalTitle.textContent = article.title;
+      modalMeta.textContent = `${article.date} • ${article.readTime}`;
+      modalStats.classList.add('hidden');
+      modalBody.innerHTML = article.content.map(p => `<p>${p}</p>`).join('');
+      showModal();
+    }
+
+    function openLegendModal(legend) {
+      modalImg.style.display = 'block';
+      modalImg.src = legend.image;
+      modalImg.alt = legend.name;
+      modalBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold mb-3 bg-amber-500/20 text-amber-500';
+      modalBadge.textContent = legend.era;
+      modalTitle.textContent = legend.name;
+      modalMeta.textContent = `${legend.club} • ${legend.years}`;
+      modalStats.classList.remove('hidden');
+      modalStats.innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/70 text-center">
+          <p class="text-lg font-extrabold text-[#ff4b44]">${legend.goals}</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Goals</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/70 text-center">
+          <p class="text-lg font-extrabold text-slate-900 dark:text-white">${legend.apps}</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Appearances</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900/70 text-center">
+          <p class="text-lg font-extrabold text-amber-500">${legend.titles}</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Liga Titles</p>
+        </div>
+      `;
+      modalBody.innerHTML = legend.bio.map(p => `<p>${p}</p>`).join('');
+      showModal();
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    // ------------------------------------------------------------------
+    // THEME TOGGLE, MOBILE MENU & INITIALIZATION
+    // ------------------------------------------------------------------
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('laliga-theme') === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('laliga-theme', isDark ? 'dark' : 'light');
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Initial render
+    renderArticles();
+    renderTimeline();
+    renderScorers();
+    renderStadiums();
+    renderLegends();
+    handleHashChange();
+  </script>
+</body>
+</html>

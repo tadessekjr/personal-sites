@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tadesse Kahisu — Software Engineering Student</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle transitions and scrollbar polish */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .project-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-100 selection:text-brand-700 dark:selection:bg-brand-700 dark:selection:text-white transition-colors duration-200">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-semibold text-base tracking-tight text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
+        TK<span class="text-brand-600 dark:text-brand-500">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#projects" class="hover:text-slate-900 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-slate-900 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          class="sm:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500">About</a>
+      <a href="#projects" class="block py-1.5 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500">Projects</a>
+      <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500">Skills</a>
+      <a href="#contact" class="block py-1.5 text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-500">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="py-16 sm:py-24">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 dark:bg-slate-800 dark:text-brand-100 border border-brand-100 dark:border-slate-700 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Open to IT &amp; Software Engineering Internships
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Tadesse Kahisu
+        </h1>
+        <p class="mt-3 text-base sm:text-lg font-medium text-slate-600 dark:text-slate-300">
+          4th-Year Software Engineering Student &bull; Addis Ababa University
+        </p>
+        <p class="mt-5 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          A reliable, fast learner interested in IT fundamentals, networking basics, clear documentation, and practical tools. Looking for an internship where I can contribute thoughtfully and grow alongside a real team.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#projects" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 transition-colors">
+            View Projects
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Contact Me
+          </a>
+          <a href="https://github.com/tadessekjr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 sm:py-16 border-t border-slate-200 dark:border-slate-800/80 scroll-mt-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+        <div class="md:col-span-4">
+          <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">About</h2>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            A quick overview of who I am and how I work.
+          </p>
+        </div>
+
+        <div class="md:col-span-8 space-y-6">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            I am a fourth-year Software Engineering student at Addis Ababa University. I am still early in my technical journey, and I don't pretend to know everything. What I bring to a team is consistency: showing up prepared, taking clear notes, asking good questions, and keeping group documentation and checklists organized.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Through coursework and group projects, I have gained foundational exposure to PostgreSQL, Cisco Packet Tracer labs, Linux basics, Python scripting, and Flutter prototypes. I am eager to learn from experienced mentors in a real internship environment.
+          </p>
+
+          <!-- Quick Fact Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">Location</p>
+              <p class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">Addis Ababa, Ethiopia</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">Education</p>
+              <p class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">BSc Software Engineering, AAU</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">Languages</p>
+              <p class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">Amharic, English, Basic Italian (listening)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 sm:py-16 border-t border-slate-200 dark:border-slate-800/80 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Selected Projects</h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Academic group work and practical student projects.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="inline-flex p-1 rounded-lg bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start sm:self-auto" role="tablist" aria-label="Filter projects">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn px-3 py-1.5 rounded-md text-xs font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="group"
+            class="filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all"
+          >
+            Group Projects
+          </button>
+          <button
+            type="button"
+            data-filter="personal"
+            class="filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all"
+          >
+            Personal
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Project 1: Addis Care Polyclinic -->
+        <article class="project-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col justify-between" data-category="group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                Group Project
+              </span>
+              <span class="text-xs text-slate-400 dark:text-slate-500">PostgreSQL</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+              Addis Care Polyclinic
+            </h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+              PostgreSQL DB Course Project
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Worked as a group member on an outpatient EMR and billing database project, focusing on basic IAM/RBAC notes and verification checklists to keep deliverables aligned with teammates.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">psql</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">IAM / RBAC Notes</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Checklists</span>
+          </div>
+        </article>
+
+        <!-- Project 2: OFSits Project -->
+        <article class="project-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col justify-between" data-category="group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                Group Project
+              </span>
+              <span class="text-xs text-slate-400 dark:text-slate-500">Documentation</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+              OFSits Project
+            </h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+              Software Project Management Course
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Collaborated with classmates on written risk notes, test checklists, and quality/review documentation to help keep project tracking organized across the team.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Risk Notes</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Test Checklists</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">QA Docs</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Dorea Pastry & Sweet Catering Telegram Bot -->
+        <article class="project-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col justify-between" data-category="personal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-700 dark:bg-brand-700/20 dark:text-brand-100">
+                Personal
+              </span>
+              <span class="text-xs text-slate-400 dark:text-slate-500">Python</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+              Dorea Pastry &amp; Sweet Catering Telegram Bot
+            </h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+              Personal / Family Project
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Built a simple Telegram bot using <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">python-telegram-bot</code> to help track cake orders and delivery updates for a family member's small catering business.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Python</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Telegram Bot API</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Automation</span>
+          </div>
+        </article>
+
+        <!-- Project 4: UNI TRACK -->
+        <article class="project-card p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex flex-col justify-between" data-category="group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                Group Project
+              </span>
+              <span class="text-xs text-slate-400 dark:text-slate-500">Flutter</span>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">
+              UNI TRACK
+            </h3>
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+              Student Mobile App Prototype
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Student project prototype for managing class schedules and attendance. Contributed to designing the app logo and building basic Flutter screens.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Flutter</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">Logo Design</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">UI Prototype</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-12 sm:py-16 border-t border-slate-200 dark:border-slate-800/80 scroll-mt-16">
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Skills &amp; Familiarity</h2>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          An honest breakdown of what I have practiced in class and student projects.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Group 1 -->
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">OS &amp; Networking <span class="font-normal text-slate-400">(Basics)</span></h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Windows</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ubuntu Linux</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cisco Packet Tracer</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">VLANs &amp; Basic Routing</li>
+          </ul>
+        </div>
+
+        <!-- Group 2 -->
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Databases &amp; Code <span class="font-normal text-slate-400">(Student Level)</span></h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL (psql)</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python Basics</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Flutter Basics</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML &amp; CSS</li>
+          </ul>
+        </div>
+
+        <!-- Group 3 -->
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Documentation &amp; Teamwork</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Project Notes</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Test Checklists</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Risk &amp; Defect Tracking</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Group Coordination</li>
+          </ul>
+        </div>
+
+        <!-- Group 4 -->
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Tools Used</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Git</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub Desktop</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">VS Code</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Microsoft Office</li>
+            <li class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Figma</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 sm:py-16 border-t border-slate-200 dark:border-slate-800/80 scroll-mt-16">
+      <div class="p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+        <div class="max-w-xl">
+          <h2 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Get in Touch</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            If you have an IT or Software Engineering internship opportunity—or just want to connect—feel free to reach out by email, phone, or GitHub.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Email Card -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex flex-col justify-between gap-3">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Email</p>
+              <a href="mailto:tadessekjr@gmail.com" class="mt-1 block text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-500 break-all transition-colors">
+                tadessekjr@gmail.com
+              </a>
+            </div>
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors w-full"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Email
+            </button>
+          </div>
+
+          <!-- Phone Card -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">Phone</p>
+            <a href="tel:+251900311422" class="mt-1 block text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
+              +251 900 311 422
+            </a>
+          </div>
+
+          <!-- GitHub Card -->
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">GitHub</p>
+            <a href="https://github.com/tadessekjr" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 dark:text-white hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
+              github.com/tadessekjr
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-6">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year"></span> Tadesse Kahisu. Built with HTML, Tailwind CSS &amp; vanilla JS.</p>
+      <a href="#top" class="hover:text-slate-900 dark:hover:text-white transition-colors">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-medium shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"
+  >
+    Email copied to clipboard
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Dark / Light Mode Toggle with localStorage persistence
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+
+    initTheme();
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Mobile Navigation Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Project Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active button styles
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          b.classList.add('text-slate-600', 'dark:text-slate-400');
+        });
+        btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+        // Filter project cards
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy Email with Toast Notification (uses execCommand for iFrame compatibility)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'tadessekjr@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Email copied: tadessekjr@gmail.com');
+      } catch (err) {
+        showToast('Please copy manually: tadessekjr@gmail.com');
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    });
+  </script>
+</body>
+</html>
