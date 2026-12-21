@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>La Liga Chronicles — History, Stadiums, Legends &amp; Derbies</title>
-  <!-- Google Fonts: Inter -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS via CDN -->
+ 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,7 +35,7 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    /* Custom scrollbar */
+    
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -47,7 +47,7 @@
       background: #475569;
       border-radius: 9999px;
     }
-    /* Page fade-in transition */
+   
     @keyframes pageFadeIn {
       from {
         opacity: 0;
@@ -65,14 +65,14 @@
       display: block;
       animation: pageFadeIn 0.35s ease-out forwards;
     }
-    /* Card hover polish */
+    
     .hover-card {
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .hover-card:hover {
       transform: translateY(-3px);
     }
-    /* Active navigation indicator */
+    
     .nav-link.active {
       color: #ff4b44;
       position: relative;
@@ -91,7 +91,7 @@
       background-color: rgba(255, 75, 68, 0.14);
       color: #ff4b44;
     }
-    /* Image aspect zoom */
+    
     .img-zoom {
       transition: transform 0.45s ease;
     }
@@ -102,10 +102,10 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-[#ff4b44]/20 selection:text-[#ff4b44] min-h-screen flex flex-col">
 
-  <!-- Sticky Top Navigation Bar -->
+  
   <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0f172a]/90 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
+     
       <a href="#home" class="flex items-center gap-2.5 group shrink-0">
         <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#ff4b44] text-white font-extrabold text-sm tracking-tight shadow-md shadow-[#ff4b44]/25">
           LL
@@ -120,7 +120,7 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation (4 Pages) -->
+    
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300" aria-label="Primary Navigation">
         <a href="#home" data-route="home" class="nav-link hover:text-[#ff4b44] transition-colors">Home</a>
         <a href="#stadiums" data-route="stadiums" class="nav-link hover:text-[#ff4b44] transition-colors">Stadiums</a>
@@ -128,7 +128,6 @@
         <a href="#derbies" data-route="derbies" class="nav-link hover:text-[#ff4b44] transition-colors">Derbies</a>
       </nav>
 
-      <!-- Actions: Theme Toggle & Mobile Menu -->
       <div class="flex items-center gap-2">
         <button
           id="theme-toggle"
@@ -136,12 +135,12 @@
           aria-label="Toggle dark or light mode"
           class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] text-slate-700 dark:text-slate-200 hover:border-[#ff4b44] transition-colors"
         >
-          <!-- Sun Icon (dark mode) -->
+          
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="5"></circle>
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
           </svg>
-          <!-- Moon Icon (light mode) -->
+      
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -160,7 +159,6 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-4 py-3 space-y-1 text-sm font-semibold">
       <a href="#home" data-route="home" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e293b]">Home &mdash; Stories &amp; Stats</a>
       <a href="#stadiums" data-route="stadiums" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e293b]">Stadiums &mdash; Cathedrals of Spain</a>
@@ -169,18 +167,17 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
+
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6">
 
-    <!-- ================================================================ -->
-    <!-- PAGE 1: HOME (#home) — Stories, History & Stats                  -->
-    <!-- ================================================================ -->
+
+   
     <div id="page-home" class="page-view active">
 
-      <!-- Hero Banner with High-Resolution Stadium Background -->
+     
       <section class="py-10 sm:py-14">
         <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white shadow-2xl">
-          <!-- Background image with CSS gradient fallback -->
+     
           <img
             src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80"
             alt="Packed football stadium at night under floodlights"
@@ -204,7 +201,7 @@
               From the inaugural ten-club season in 1929 to modern tactical brilliance, explore the defining stories, historic cathedrals, club legends, and fierce rivalries of La Liga.
             </p>
 
-            <!-- Hero Highlight Cards -->
+        
             <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-4 rounded-2xl bg-[#0f172a]/70 border border-white/15 backdrop-blur-sm">
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">2025-26 Champions</p>
@@ -230,7 +227,7 @@
         </div>
       </section>
 
-      <!-- Quick-Navigation Portal Cards to Pages 2, 3 & 4 -->
+     
       <section class="pb-10 sm:pb-14">
         <div class="flex items-end justify-between mb-5">
           <div>
@@ -242,7 +239,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Portal Card: Stadiums -->
+        
           <a href="#stadiums" class="group hover-card relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#1e293b] text-white h-60 flex flex-col justify-end p-5 shadow-md">
             <img
               src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=900&q=80"
@@ -261,7 +258,6 @@
             </div>
           </a>
 
-          <!-- Portal Card: Legends -->
           <a href="#legends" class="group hover-card relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#1e293b] text-white h-60 flex flex-col justify-end p-5 shadow-md">
             <img
               src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80"
@@ -280,7 +276,7 @@
             </div>
           </a>
 
-          <!-- Portal Card: Derbies & Rivalries -->
+
           <a href="#derbies" class="group hover-card relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-[#1e293b] text-white h-60 flex flex-col justify-end p-5 shadow-md">
             <img
               src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=900&q=80"
@@ -301,7 +297,7 @@
         </div>
       </section>
 
-      <!-- Featured Editorial Blog Section -->
+      
       <section id="stories-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -311,7 +307,7 @@
             </h2>
           </div>
 
-          <!-- Category Filter Buttons -->
+       
           <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-200/80 dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700/80" role="tablist" aria-label="Filter stories">
             <button type="button" data-filter="all" class="story-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#ff4b44] text-white transition-colors">All</button>
             <button type="button" data-filter="Classics" class="story-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">Classics</button>
@@ -321,11 +317,10 @@
         </div>
 
         <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Populated by JavaScript -->
+        
         </div>
       </section>
 
-      <!-- Interactive Historical Timeline (1929 to 2026) -->
       <section id="history-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
         <div class="mb-7">
           <span class="text-xs font-semibold uppercase tracking-widest text-amber-500">Timeline</span>
@@ -339,16 +334,16 @@
 
         <div class="overflow-x-auto pb-4">
           <div id="timeline-nav" class="flex items-center gap-3 min-w-max">
-            <!-- Populated by JavaScript -->
+           
           </div>
         </div>
 
         <div id="timeline-detail" class="mt-3 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#1e293b] shadow-sm">
-          <!-- Populated by JavaScript -->
+       
         </div>
       </section>
 
-      <!-- All-Time Top Scorers Table -->
+  
       <section id="scorers-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
@@ -389,13 +384,13 @@
               </tr>
             </thead>
             <tbody id="scorers-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-700/60">
-              <!-- Populated by JavaScript -->
+           
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- 2025-26 Final Standings (Top 6) -->
+      
       <section id="standings-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
         <div class="mb-6">
           <span class="text-xs font-semibold uppercase tracking-widest text-amber-500">Season Review</span>
@@ -424,7 +419,7 @@
               </tr>
             </thead>
             <tbody id="standings-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-700/60">
-              <!-- Populated by JavaScript -->
+             
             </tbody>
           </table>
         </div>
@@ -438,7 +433,6 @@
         </div>
       </section>
 
-      <!-- League Records Stat Cards -->
       <section id="records-section" class="py-10 sm:py-14 border-t border-slate-200 dark:border-slate-800">
         <div class="mb-8">
           <span class="text-xs font-semibold uppercase tracking-widest text-[#ff4b44]">Milestones</span>
@@ -476,12 +470,10 @@
       </section>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- PAGE 2: STADIUMS (#stadiums) — Cathedrals of Spain               -->
-    <!-- ================================================================ -->
+
     <div id="page-stadiums" class="page-view">
       <section class="py-10 sm:py-12">
-        <!-- Header Banner -->
+    
         <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white p-7 sm:p-11 mb-8 shadow-xl">
           <img
             src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?auto=format&fit=crop&w=1500&q=80"
@@ -533,12 +525,10 @@
       </section>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- PAGE 3: LEGENDS (#legends) — Hall of Fame                        -->
-    <!-- ================================================================ -->
+
     <div id="page-legends" class="page-view">
       <section class="py-10 sm:py-12">
-        <!-- Header Banner -->
+       
         <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white p-7 sm:p-11 mb-8 shadow-xl">
           <img
             src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1500&q=80"
@@ -560,7 +550,7 @@
           </div>
         </div>
 
-        <!-- Era Filter Buttons -->
+        
         <div class="mb-8">
           <div id="legend-era-filters" class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-200/80 dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700/80">
             <button type="button" data-era="all" class="legend-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#ff4b44] text-white transition-colors">All Eras</button>
@@ -570,19 +560,15 @@
           </div>
         </div>
 
-        <!-- Legends Grid -->
         <div id="legends-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Populated by JavaScript -->
+         
         </div>
       </section>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- PAGE 4: DERBIES & RIVALRIES (#derbies) — Iconic Clashes          -->
-    <!-- ================================================================ -->
     <div id="page-derbies" class="page-view">
       <section class="py-10 sm:py-12">
-        <!-- Header Banner -->
+        
         <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-[#162036] to-[#0f172a] text-white p-7 sm:p-11 mb-8 shadow-xl">
           <img
             src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1500&q=80"
@@ -604,16 +590,16 @@
           </div>
         </div>
 
-        <!-- Rivalries List -->
+      
         <div id="derbies-list" class="space-y-6">
-          <!-- Populated by JavaScript -->
+         
         </div>
       </section>
     </div>
 
   </main>
 
-  <!-- Clean Footer linking to all 4 pages -->
+ 
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-500 dark:text-slate-400">
       <div class="flex items-center gap-2.5">
@@ -637,7 +623,7 @@
     </div>
   </footer>
 
-  <!-- Shared Reading / Biography Modal -->
+  
   <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] shadow-2xl">
       <button
@@ -666,11 +652,9 @@
     </div>
   </div>
 
-  <!-- Application Data & Logic -->
+ 
   <script>
-    // ------------------------------------------------------------------
-    // PAGE 1 DATA: Editorial Stories, Timeline, Top Scorers, Standings
-    // ------------------------------------------------------------------
+ 
     const articles = [
       {
         id: '1929-inaugural',
@@ -800,9 +784,7 @@
       { pos: 6, club: 'RC Celta de Vigo', gp: 38, w: 14, d: 12, l: 12, gf: 53, ga: 48, gd: '+5', pts: 54 }
     ];
 
-    // ------------------------------------------------------------------
-    // PAGE 2 DATA: Stadiums (Cathedrals of Spain)
-    // ------------------------------------------------------------------
+ 
     const stadiums = [
       {
         name: 'Spotify Camp Nou',
@@ -866,9 +848,7 @@
       }
     ];
 
-    // ------------------------------------------------------------------
-    // PAGE 3 DATA: Legends (Hall of Fame)
-    // ------------------------------------------------------------------
+
     const legends = [
       {
         name: 'Lionel Messi',
@@ -992,9 +972,7 @@
       }
     ];
 
-    // ------------------------------------------------------------------
-    // PAGE 4 DATA: Derbies & Rivalries
-    // ------------------------------------------------------------------
+
     const derbies = [
       {
         name: 'El Clásico',
@@ -1063,9 +1041,7 @@
       }
     ];
 
-    // ------------------------------------------------------------------
-    // CLIENT-SIDE HASH ROUTER (#home, #stadiums, #legends, #derbies)
-    // ------------------------------------------------------------------
+
     const validRoutes = ['home', 'stadiums', 'legends', 'derbies'];
 
     function navigateTo(route) {
@@ -1078,7 +1054,6 @@
       const activeView = document.getElementById(`page-${target}`);
       if (activeView) activeView.classList.add('active');
 
-      // Highlight active desktop & mobile nav links
       document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
         if (link.getAttribute('data-route') === target) {
           link.classList.add('active');
@@ -1087,13 +1062,13 @@
         }
       });
 
-      // Scroll smoothly to top on page change
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function handleHashChange() {
       const rawHash = window.location.hash.replace('#', '').trim();
-      // Keep internal section anchor clicks working on home page
+     
       if (rawHash.endsWith('-section')) {
         if (!document.getElementById('page-home').classList.contains('active')) {
           navigateTo('home');
@@ -1105,9 +1080,7 @@
 
     window.addEventListener('hashchange', handleHashChange);
 
-    // ------------------------------------------------------------------
-    // PAGE 1 RENDERING & INTERACTIONS
-    // ------------------------------------------------------------------
+   
     const articlesGrid = document.getElementById('articles-grid');
     function renderArticles(filter = 'all') {
       const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
@@ -1260,9 +1233,7 @@
       `;
     }).join('');
 
-    // ------------------------------------------------------------------
-    // PAGE 2 RENDERING: Stadiums
-    // ------------------------------------------------------------------
+  
     let activeStadiumRegion = 'all';
     let activeStadiumSort = 'capacity-desc';
 
@@ -1326,9 +1297,7 @@
       renderStadiums();
     });
 
-    // ------------------------------------------------------------------
-    // PAGE 3 RENDERING: Legends Hall of Fame
-    // ------------------------------------------------------------------
+    
     function renderLegends(era = 'all') {
       const list = era === 'all' ? legends : legends.filter(l => l.era === era);
       document.getElementById('legends-grid').innerHTML = list.map(l => `
@@ -1388,9 +1357,7 @@
       });
     });
 
-    // ------------------------------------------------------------------
-    // PAGE 4 RENDERING: Derbies & Rivalries
-    // ------------------------------------------------------------------
+   
     document.getElementById('derbies-list').innerHTML = derbies.map(d => {
       const total = d.winsA + d.draws + d.winsB;
       const pctA = ((d.winsA / total) * 100).toFixed(1);
@@ -1440,9 +1407,7 @@
       `;
     }).join('');
 
-    // ------------------------------------------------------------------
-    // SHARED MODAL (Articles & Legends)
-    // ------------------------------------------------------------------
+    
     const modal = document.getElementById('info-modal');
     const modalImg = document.getElementById('modal-img');
     const modalBadge = document.getElementById('modal-badge');
@@ -1507,9 +1472,7 @@
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
 
-    // ------------------------------------------------------------------
-    // THEME TOGGLE, MOBILE MENU & INITIALIZATION
-    // ------------------------------------------------------------------
+   
     const themeToggleBtn = document.getElementById('theme-toggle');
     const htmlEl = document.documentElement;
     if (localStorage.getItem('laliga-theme') === 'light') {
