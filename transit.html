@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Addis Transit &amp; Route Explorer — Tadesse Kahisu</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            transit: {
+              teal: '#0d9488',
+              tealDark: '#0f766e',
+              amber: '#d97706',
+              navy: '#0f172a',
+              card: '#1e293b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-tab.active {
+      color: #0d9488;
+      background-color: rgba(13, 148, 136, 0.12);
+    }
+    .dark .nav-tab.active {
+      color: #2dd4bf;
+      background-color: rgba(45, 212, 191, 0.14);
+    }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .page-view { display: block !important; }
+      #page-routes, #page-scope, #page-readme { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur-md no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#routes" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-teal-600 text-white font-bold text-sm shadow-sm">
+          AT
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+            Addis Transit Explorer
+          </span>
+          <span class="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Static Portfolio Prototype
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Tab Navigation -->
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-medium" aria-label="Primary Views">
+        <a href="#routes" data-route="routes" class="nav-tab px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          Routes &amp; Fares
+        </a>
+        <a href="#planner" data-route="planner" class="nav-tab px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          Commute Checklist
+        </a>
+        <a href="#scope" data-route="scope" class="nav-tab px-3.5 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
+          Honest Scope
+        </a>
+        
+      </nav>
+
+      <!-- Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark or light mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1e293b] text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1e293b] text-slate-700 dark:text-slate-200"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] px-4 py-3 space-y-1 text-sm font-medium">
+      <a href="#routes" data-route="routes" class="nav-tab block py-2 px-3 rounded-lg text-slate-700 dark:text-slate-200">Routes &amp; Fares</a>
+      <a href="#planner" data-route="planner" class="nav-tab block py-2 px-3 rounded-lg text-slate-700 dark:text-slate-200">Commute Checklist</a>
+      <a href="#scope" data-route="scope" class="nav-tab block py-2 px-3 rounded-lg text-slate-700 dark:text-slate-200">Honest Scope</a>
+      <a href="#readme" data-route="readme" class="nav-tab block py-2 px-3 rounded-lg text-slate-700 dark:text-slate-200">README Preview</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ================================================================ -->
+    <!-- VIEW 1: #routes — Corridors & Fare Notes                         -->
+    <!-- ================================================================ -->
+    <section id="page-routes" class="page-view active space-y-8">
+      <!-- Intro Banner -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300">
+              Portfolio Project &bull; Static JSON UI
+            </span>
+            <h1 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Addis Transit &amp; Route Explorer
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              A clean, low-friction reference guide for exploring sample Addis Ababa corridors—including southern/Kilinito &amp; Feche Roye context—with a quick fare/transfer estimate calculator. Built by <strong class="font-semibold text-slate-900 dark:text-white">Tadesse Kahisu</strong> (AAU Software Engineering) for GitHub Pages.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <p class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Sample Routes</p>
+              <p id="stat-route-count" class="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">6</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+              <p class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Data Mode</p>
+              <p class="mt-1 text-sm font-bold text-slate-900 dark:text-white">Static JSON</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">No backend</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fare & Transfer Estimate Calculator -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Quick Fare &amp; Transfer Estimator</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Wired to March 2026 Addis Ababa tariff reference brackets (illustrative ceilings only; verify locally; hotline 9417 is informational/unverified in-app).
+            </p>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 w-fit">
+            Tariff Ceiling Reference
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          <div>
+            <label for="calc-vehicle" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Vehicle Type
+            </label>
+            <select id="calc-vehicle" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="minibus">Minibus Taxi</option>
+              <option value="midibus">Midibus</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-bracket" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Distance Bracket
+            </label>
+            <select id="calc-bracket" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <!-- Populated by JS from TARIFF_BRACKETS -->
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-legs" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Trip Legs (Transfers)
+            </label>
+            <select id="calc-legs" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="1">1 Leg (Direct)</option>
+              <option value="2" selected>2 Legs (1 Transfer)</option>
+              <option value="3">3 Legs (2 Transfers)</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-teal-800 dark:text-teal-200 font-medium">Estimated Round-Trip</p>
+              <p id="calc-breakdown" class="text-[11px] text-slate-600 dark:text-slate-400">One-way: ETB 0</p>
+            </div>
+            <p id="calc-total" class="text-2xl font-extrabold text-teal-700 dark:text-teal-300">ETB 0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Corridor Filter Chips -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="corridor-chips" class="flex flex-wrap gap-2">
+          <button type="button" data-corridor="all" class="corridor-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white transition-colors">All Corridors</button>
+          <button type="button" data-corridor="South / Kilinito" class="corridor-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors">South / Kilinito</button>
+          <button type="button" data-corridor="Central / Piassa" class="corridor-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors">Central / Piassa</button>
+          <button type="button" data-corridor="East / Bole" class="corridor-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors">East / Bole</button>
+          <button type="button" data-corridor="North / Sidist Kilo" class="corridor-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#1e293b] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors">North / Sidist Kilo</button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            id="route-search"
+            type="text"
+            placeholder="Search stop, area, or mode..."
+            class="w-full px-4 py-2 rounded-xl text-sm bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+      </div>
+
+      <!-- Routes Grid -->
+      <div id="routes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <!-- Official Tariff Brackets Reference Table -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">March 2026 Tariff Reference Table</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Illustrative ceilings for shared minibus and midibus taxis; split rides and peak congestion can alter totals.
+            </p>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Hotline note: 9417 (unverified in-app)</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 px-3">Vehicle Type</th>
+                <th class="py-2.5 px-3">Distance Bracket</th>
+                <th class="py-2.5 px-3 text-right">Fare Ceiling</th>
+              </tr>
+            </thead>
+            <tbody id="tariff-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 2: #planner — Commute Checklist & Transfer Notes            -->
+    <!-- ================================================================ -->
+    <section id="page-planner" class="page-view space-y-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Commute Checklist &amp; Transfer Notes
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            Saved automatically in your browser via <code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">localStorage</code>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="print-summary-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition-colors">
+            Print Summary
+          </button>
+          <button id="reset-checklist-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Reset Defaults
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist Card -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Pre-Departure Checklist</h2>
+            <span id="checklist-progress" class="text-xs font-semibold text-teal-600 dark:text-teal-400">0 / 0 done</span>
+          </div>
+
+          <ul id="checklist-items" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </ul>
+
+          <form id="add-checklist-form" class="mt-5 flex gap-2 no-print">
+            <input
+              id="new-checklist-input"
+              type="text"
+              placeholder="Add a custom reminder (e.g., Carry umbrella)..."
+              class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity">
+              Add
+            </button>
+          </form>
+        </div>
+
+        <!-- Time-of-Day Tips & Custom Transfer Notes -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white mb-3">Time-of-Day Notes</h2>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                <strong class="text-slate-900 dark:text-white block text-xs uppercase tracking-wider text-teal-600 dark:text-teal-400">Morning Peak (07:00 – 09:00)</strong>
+                Leave extra buffer for internship/class arrivals; queue early at major hubs like Kality, Mexico, or Sidist Kilo.
+              </li>
+              <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+                <strong class="text-slate-900 dark:text-white block text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400">Evening Rush (17:00 – 19:30)</strong>
+                Consider walking one block past congested junctions to catch second-stage transfers.
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+            <label for="transfer-notes" class="block text-base font-bold text-slate-900 dark:text-white mb-2">
+              Personal Transfer Notes
+            </label>
+            <textarea
+              id="transfer-notes"
+              rows="5"
+              placeholder="Write your own notes (e.g., Feche Roye -> Kilinito gate -> preferred transfer landmark)..."
+              class="w-full p-3.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            ></textarea>
+            <p id="notes-status" class="mt-2 text-xs text-slate-500 dark:text-slate-400">Saved locally in browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 3: #scope — Honest Limitations & Data Notes                 -->
+    <!-- ================================================================ -->
+    <section id="page-scope" class="page-view space-y-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 sm:p-8 shadow-sm">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+          Portfolio Transparency
+        </span>
+        <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Honest Limitations &amp; Data Notes
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+          This repository is a student frontend prototype—not an official municipal transit authority or live GPS tracker. Documenting boundaries clearly is intentional so reviewers see realistic engineering judgment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">1. Tariff Snapshot &amp; Mock Routes</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Fare estimates use the March 2026 Addis Ababa minibus (10 / 35 / 55 ETB) and midibus (15 / 40 / 45 ETB) brackets as illustrative ceilings; route durations and corridors are static sample data.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">2. Known Gaps</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            No live vehicle telemetry, no offline map tiles, no mid-bracket interpolation (e.g., 10–20 km minibus or 8–20 km midibus), and hotline <code class="text-xs">9417</code> is informational/unverified in-app.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">3. Verification Steps</h2>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Confirm active stage brackets before boarding, watch for split short-hop collections, and cross-check any complaint channel locally.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 4: #readme — Copyable GitHub README.md Preview              -->
+    <!-- ================================================================ -->
+    <section id="page-readme" class="page-view space-y-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            GitHub README.md Preview
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            Copy this Markdown directly into your repository’s <code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">README.md</code>.
+          </p>
+        </div>
+        <button
+          id="copy-readme-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition-colors shrink-0"
+        >
+          Copy README.md
+        </button>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 p-6 overflow-x-auto shadow-sm">
+        <pre id="readme-content" class="text-xs sm:text-sm font-mono leading-relaxed whitespace-pre-wrap"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0b1120] py-6 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <p>Addis Transit &amp; Route Explorer &bull; Built by Tadesse Kahisu</p>
+      <a href="https://github.com/tadessekjr" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:hover:text-teal-400 font-medium transition-colors">
+        github.com/tadessekjr
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"
+  >
+    Copied
+  </div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // March 2026 Addis Ababa Shared Tariff Brackets (Reference Ceilings)
+    // ------------------------------------------------------------------
+    const TARIFF_SNAPSHOT = {
+      sourceNote: 'March 2026 Addis Ababa shared tariff revision (illustrative reference ceiling; verify locally).',
+      hotlineNote: '9417 (informational / unverified in-app)',
+      fares: [
+        { id: 'minibus-2.5', vehicle: 'minibus', vehicleLabel: 'Minibus Taxi', maxKm: 2.5, label: 'up to 2.5 km', fareEtb: 10 },
+        { id: 'minibus-10', vehicle: 'minibus', vehicleLabel: 'Minibus Taxi', maxKm: 10, label: 'up to 10 km', fareEtb: 35 },
+        { id: 'minibus-20', vehicle: 'minibus', vehicleLabel: 'Minibus Taxi', maxKm: 20, label: 'up to 20 km', fareEtb: 55 },
+        { id: 'midibus-8', vehicle: 'midibus', vehicleLabel: 'Midibus', maxKm: 8, label: 'up to 8 km', fareEtb: 15 },
+        { id: 'midibus-20-24', vehicle: 'midibus', vehicleLabel: 'Midibus', minKm: 20, maxKm: 24, label: '20-24 km', fareEtb: 40 },
+        { id: 'midibus-28', vehicle: 'midibus', vehicleLabel: 'Midibus', maxKm: 28, label: 'up to 28 km', fareEtb: 45 }
+      ]
+    };
+
+    // ------------------------------------------------------------------
+    // Static JSON Route Directory (Illustrative Portfolio Data)
+    // ------------------------------------------------------------------
+    const routesData = [
+      {
+        id: 'kilinito-fecheroye-kality',
+        name: 'Kilinito / Feche Roye → Kality Hub',
+        corridor: 'South / Kilinito',
+        mode: 'Minibus Taxi',
+        tariffId: 'minibus-2.5',
+        estMinutes: '25–40 min',
+        stops: ['Feche Roye', 'Kilinito Gate', 'Akaki Junction', 'Kality'],
+        notes: 'Southern corridor feeder connecting residential pockets toward main arterial transfers.'
+      },
+      {
+        id: 'kality-mexico-piassa',
+        name: 'Kality → Mexico → Piassa',
+        corridor: 'Central / Piassa',
+        mode: 'Midibus',
+        tariffId: 'midibus-20-24',
+        estMinutes: '45–70 min',
+        stops: ['Kality', 'Gotera', 'Mexico Square', 'Piassa'],
+        notes: 'High-demand north-south spine; expect slower movement during morning and evening peaks.'
+      },
+      {
+        id: 'kilinito-bole-medhanialem',
+        name: 'Kilinito → Bole Medhanialem',
+        corridor: 'East / Bole',
+        mode: 'Minibus Taxi',
+        tariffId: 'minibus-20',
+        estMinutes: '50–75 min',
+        stops: ['Kilinito', 'Sar Bet / Ring', 'Bole Medhanialem'],
+        notes: 'Longer cross-city reference bracket; split rides can affect real-world totals.'
+      },
+      {
+        id: 'mexico-sidist-kilo',
+        name: 'Mexico → Stadium → Sidist Kilo',
+        corridor: 'North / Sidist Kilo',
+        mode: 'Midibus',
+        tariffId: 'midibus-8',
+        estMinutes: '25–40 min',
+        stops: ['Mexico', 'Legehar', 'Churchill / Arat Kilo', 'Sidist Kilo (AAU)'],
+        notes: 'Useful reference leg for university commuters heading north.'
+      },
+      {
+        id: 'bole-megenagna-cmc',
+        name: 'Bole → Megenagna → CMC',
+        corridor: 'East / Bole',
+        mode: 'Minibus Taxi',
+        tariffId: 'minibus-10',
+        estMinutes: '30–50 min',
+        stops: ['Bole Brass', 'Megenagna', 'CMC'],
+        notes: 'Eastern connector with frequent boarding points near major intersections.'
+      },
+      {
+        id: 'piassa-arat-kilo-shiro',
+        name: 'Piassa → Arat Kilo → Shiro Meda',
+        corridor: 'North / Sidist Kilo',
+        mode: 'Midibus',
+        tariffId: 'midibus-28',
+        estMinutes: '20–35 min',
+        stops: ['Piassa', 'Arat Kilo', 'Sidist Kilo', 'Shiro Meda'],
+        notes: 'Extended northern corridor reference bracket; verify boarding rules locally.'
+      }
+    ];
+
+    const tariffById = Object.fromEntries(TARIFF_SNAPSHOT.fares.map(f => [f.id, f]));
+
+    const defaultChecklist = [
+      { id: 'c1', text: 'Check small change / ETB notes for minibus/midibus fare', done: false },
+      { id: 'c2', text: 'Confirm stage bracket before boarding', done: false },
+      { id: 'c3', text: 'Leave 15-20 min buffer during morning peak (07:00-09:00)', done: false },
+      { id: 'c4', text: 'Keep phone & valuables secure at busy transfer hubs', done: false }
+    ];
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2200);
+    }
+
+    // ------------------------------------------------------------------
+    // Hash Router (#routes, #planner, #scope, #readme)
+    // ------------------------------------------------------------------
+    const validRoutes = ['routes', 'planner', 'scope', 'readme'];
+    function setRoute(route) {
+      const target = validRoutes.includes(route) ? route : 'routes';
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const activePage = document.getElementById(`page-${target}`);
+      if (activePage) activePage.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-route') === target);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('hashchange', () => setRoute(window.location.hash.replace('#', '')));
+
+    // ------------------------------------------------------------------
+    // Routes Directory, Filter, Search & Fare Calculator
+    // ------------------------------------------------------------------
+    document.getElementById('stat-route-count').textContent = String(routesData.length);
+    const routesGrid = document.getElementById('routes-grid');
+    const routeSearch = document.getElementById('route-search');
+    let activeCorridor = 'all';
+
+    function renderRoutes() {
+      const q = routeSearch.value.trim().toLowerCase();
+      const filtered = routesData.filter(r => {
+        const matchesCorridor = activeCorridor === 'all' || r.corridor === activeCorridor;
+        const matchesQuery = !q ||
+          r.name.toLowerCase().includes(q) ||
+          r.mode.toLowerCase().includes(q) ||
+          r.corridor.toLowerCase().includes(q) ||
+          r.stops.some(s => s.toLowerCase().includes(q));
+        return matchesCorridor && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        routesGrid.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-8 text-center text-sm text-slate-500 dark:text-slate-400">No routes match your filter. Try clearing the search box.</div>`;
+        return;
+      }
+
+      routesGrid.innerHTML = filtered.map(r => {
+        const tariff = tariffById[r.tariffId];
+        const fareLabel = tariff ? `ETB ${tariff.fareEtb} (${tariff.label})` : 'Reference only';
+        return `
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300">${r.corridor}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${r.estMinutes}</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${r.name}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${r.mode} &bull; Tariff ref: ${fareLabel}</p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${r.notes}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap gap-1.5">
+            ${r.stops.map(s => `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${s}</span>`).join('')}
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.corridor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.corridor-btn').forEach(b => {
+          b.classList.remove('bg-teal-600', 'text-white');
+          b.classList.add('bg-white', 'dark:bg-[#1e293b]', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-teal-600', 'text-white');
+        btn.classList.remove('bg-white', 'dark:bg-[#1e293b]', 'border', 'border-slate-200', 'dark:border-slate-700', 'text-slate-700', 'dark:text-slate-300');
+        activeCorridor = btn.getAttribute('data-corridor');
+        renderRoutes();
+      });
+    });
+
+    routeSearch.addEventListener('input', renderRoutes);
+
+    // Tariff Reference Table
+    document.getElementById('tariff-tbody').innerHTML = TARIFF_SNAPSHOT.fares.map(f => `
+      <tr>
+        <td class="py-2.5 px-3 font-medium text-slate-900 dark:text-white">${f.vehicleLabel}</td>
+        <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">${f.label}</td>
+        <td class="py-2.5 px-3 text-right font-bold text-teal-600 dark:text-teal-400">ETB ${f.fareEtb}</td>
+      </tr>
+    `).join('');
+
+    // Fare Calculator wired to March 2026 Tariff Brackets
+    const calcVehicle = document.getElementById('calc-vehicle');
+    const calcBracket = document.getElementById('calc-bracket');
+    const calcLegs = document.getElementById('calc-legs');
+    const calcTotal = document.getElementById('calc-total');
+    const calcBreakdown = document.getElementById('calc-breakdown');
+
+    function populateBrackets() {
+      const vehicle = calcVehicle.value;
+      const matches = TARIFF_SNAPSHOT.fares.filter(f => f.vehicle === vehicle);
+      calcBracket.innerHTML = matches
+        .map(f => `<option value="${f.id}">${f.label} (ETB ${f.fareEtb})</option>`)
+        .join('');
+    }
+
+    function updateCalculator() {
+      const selected = tariffById[calcBracket.value] || TARIFF_SNAPSHOT.fares[0];
+      const legs = Number(calcLegs.value) || 1;
+      const oneWay = selected.fareEtb * legs;
+      const roundTrip = oneWay * 2;
+      calcBreakdown.textContent = `One-way: ETB ${oneWay} (${legs} × ${selected.fareEtb} ETB)`;
+      calcTotal.textContent = `ETB ${roundTrip}`;
+    }
+
+    calcVehicle.addEventListener('change', () => {
+      populateBrackets();
+      updateCalculator();
+    });
+    calcBracket.addEventListener('change', updateCalculator);
+    calcLegs.addEventListener('change', updateCalculator);
+
+    // ------------------------------------------------------------------
+    // Planner Checklist & Notes (localStorage)
+    // ------------------------------------------------------------------
+    const CHECKLIST_KEY = 'addis_transit_checklist_v1';
+    const NOTES_KEY = 'addis_transit_notes_v1';
+    const checklistEl = document.getElementById('checklist-items');
+    const progressEl = document.getElementById('checklist-progress');
+    const notesEl = document.getElementById('transfer-notes');
+
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_KEY);
+        return raw ? JSON.parse(raw) : defaultChecklist;
+      } catch {
+        return defaultChecklist;
+      }
+    }
+
+    let checklist = loadChecklist();
+
+    function saveAndRenderChecklist() {
+      try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checklist)); } catch {}
+      const doneCount = checklist.filter(i => i.done).length;
+      progressEl.textContent = `${doneCount} / ${checklist.length} done`;
+
+      checklistEl.innerHTML = checklist.map(item => `
+        <li class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
+          <label class="flex items-center gap-3 cursor-pointer flex-1 text-sm">
+            <input type="checkbox" data-id="${item.id}" ${item.done ? 'checked' : ''} class="w-4 h-4 rounded accent-teal-600" />
+            <span class="${item.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}">${item.text}</span>
+          </label>
+          <button type="button" data-del="${item.id}" aria-label="Remove item" class="text-xs text-slate-400 hover:text-rose-500 no-print">Remove</button>
+        </li>
+      `).join('');
+
+      checklistEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const target = checklist.find(i => i.id === cb.getAttribute('data-id'));
+          if (target) { target.done = cb.checked; saveAndRenderChecklist(); }
+        });
+      });
+
+      checklistEl.querySelectorAll('button[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          checklist = checklist.filter(i => i.id !== btn.getAttribute('data-del'));
+          saveAndRenderChecklist();
+        });
+      });
+    }
+
+    document.getElementById('add-checklist-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('new-checklist-input');
+      const text = input.value.trim();
+      if (!text) return;
+      checklist.push({ id: `c_${Date.now()}`, text, done: false });
+      input.value = '';
+      saveAndRenderChecklist();
+    });
+
+    document.getElementById('reset-checklist-btn').addEventListener('click', () => {
+      checklist = defaultChecklist.map(i => ({ ...i }));
+      saveAndRenderChecklist();
+      showToast('Checklist reset to defaults');
+    });
+
+    document.getElementById('print-summary-btn').addEventListener('click', () => window.print());
+
+    try { notesEl.value = localStorage.getItem(NOTES_KEY) || ''; } catch {}
+    notesEl.addEventListener('input', () => {
+      try { localStorage.setItem(NOTES_KEY, notesEl.value); } catch {}
+    });
+
+    // ------------------------------------------------------------------
+    // README Generator & Copy
+    // ------------------------------------------------------------------
+    const readmeText = `# Addis Transit & Route Explorer
+
+A single-file, static frontend prototype built for **Tadesse Kahisu**'s GitHub portfolio (\`tadessekjr\`).
+
+## What's Inside
+- **Routes & Fares (\`#routes\`)**: Searchable corridor directory, March 2026 tariff reference table, and bracket-backed fare estimator.
+- **Commute Checklist (\`#planner\`)**: \`localStorage\`-backed pre-departure checklist, peak-hour notes, personal transfer notes, and print support.
+- **Honest Scope (\`#scope\`)**: Explicit documentation of reference ceilings, missing live telemetry, and verification steps.
+- **README Preview (\`#readme\`)**: One-click copyable Markdown.
+
+## March 2026 Tariff Snapshot (Reference Ceilings)
+\`\`\`json
+${JSON.stringify(TARIFF_SNAPSHOT, null, 2)}
+\`\`\`
+
+## Honest Limitations
+- Fares are illustrative reference ceilings from the March 2026 snapshot—**not** guaranteed per-trip totals (split rides and congestion vary).
+- Hotline **9417** is included as an informational/unverified-in-app note.
+- No backend, live GPS, or automated test suite.
+
+## Hosting on GitHub Pages
+1. Save this file as \`index.html\` in a new repository.
+2. Enable **GitHub Pages** from the \`main\` branch root.`;
+
+    document.getElementById('readme-content').textContent = readmeText;
+    document.getElementById('copy-readme-btn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = readmeText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('README.md copied to clipboard');
+      } catch {
+        showToast('Select and copy manually');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // Theme & Mobile Menu Init
+    // ------------------------------------------------------------------
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('transit-theme') === 'light') htmlEl.classList.remove('dark');
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('transit-theme', isDark ? 'dark' : 'light');
+    });
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    renderRoutes();
+    populateBrackets();
+    updateCalculator();
+    saveAndRenderChecklist();
+    setRoute(window.location.hash.replace('#', '') || 'routes');
+  </script>
+</body>
+</html>
